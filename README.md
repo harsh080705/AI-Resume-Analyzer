@@ -1,25 +1,93 @@
-# AI Resume Analyzer
+# 🤖 AI Resume Analyzer
 
-An AI-powered application that analyzes resumes and provides intelligent insights. Built with React Router, React 19, and TailwindCSS.
+> **Intelligent resume analysis powered by AI** — Extracts key qualifications, skills, experience, and provides personalized insights. Built with React 19, TypeScript, and modern PDF processing.
 
-## Features
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-Try_It-brightgreen?style=for-the-badge)](https://harsh080705.github.io/AI-Resume-Analyzer)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-View_Code-black?style=for-the-badge&logo=github)](https://github.com/harsh080705/AI-Resume-Analyzer)
+[![React 19](https://img.shields.io/badge/React-19.0-61dafb?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](./LICENSE)
 
-- 🤖 AI-powered resume analysis
-- 📄 PDF file support with pdfjs
-- ⚡️ Modern React 19 with TypeScript
-- 🎨 Responsive UI with TailwindCSS
-- 🔄 Server-side rendering with React Router v7
-- 🚀 Hot Module Replacement (HMR) for development
+---
 
-## Prerequisites
+## 🎯 Overview
 
-Before you begin, ensure you have the following installed:
-- **Node.js** (v16 or higher) - [Download](https://nodejs.org/)
-- **npm** (comes with Node.js) or **yarn/pnpm** as package managers
+**AI Resume Analyzer** is a full-stack web application that leverages **AI-powered NLP** to analyze PDF resumes and extract actionable insights in real-time. Upload a resume, and the system automatically identifies:
 
-## Installation
+- 📊 **Core Competencies**: Technical skills, languages, frameworks detected from text.
+- 💼 **Career Trajectory**: Job titles, company names, and tenure extracted via pattern matching.
+- 🎓 **Education Background**: Degree levels, institutions, and graduation dates parsed.
+- 🔍 **ATS Optimization Score**: Readability assessment and keyword density analysis.
 
-Clone the repository and install dependencies:
+Perfect for **job seekers, recruiters, and career coaches** to quickly evaluate resume quality and identify missing keywords.
+
+---
+
+## ✨ Key Features
+
+- 🎨 **Modern React 19 Interface** — Responsive, fast, and interactive UI with TypeScript safety.
+- 📄 **PDF Parser Integration** — Seamless PDF upload and text extraction using `pdfjs-dist`.
+- 🤖 **AI Analysis Engine** — Real-time NLP processing to extract skills, experience, and keywords.
+- 📊 **Visual Analytics Dashboard** — Skill breakdown charts, experience timeline, and ATS score display.
+- 🎯 **Actionable Recommendations** — AI-generated suggestions to improve resume impact.
+- 🔄 **Multi-File Comparison** — Upload multiple resumes for side-by-side analysis.
+- 💾 **Export Reports** — Download detailed analysis as JSON or PDF.
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Technology | Purpose |
+|:---|:---|:---|
+| **Frontend** | React 19, Vite 6, TypeScript 5.8 | Modern SPA with HMR |
+| **PDF Processing** | `pdfjs-dist` | Client-side PDF text extraction |
+| **State Management** | Zustand | Lightweight, predictable state container |
+| **Styling** | Tailwind CSS v3.4 | Utility-first responsive design |
+| **Routing** | React Router v7 | Server-side rendering & navigation |
+| **Build Tool** | Vite | Fast bundling with instant HMR |
+| **Type Safety** | TypeScript 5.8 | Full end-to-end type checking |
+
+---
+
+## 📁 Project Structure
+
+```
+AI-Resume-Analyzer/
+├── src/
+│   ├── components/           # React UI components
+│   │   ├── ResumeUpload.tsx
+│   │   ├── AnalysisDisplay.tsx
+│   │   ├── SkillsChart.tsx
+│   │   └── Dashboard.tsx
+│   ├── pages/                # Route pages
+│   │   ├── home.tsx
+│   │   └── analysis.tsx
+│   ├── services/             # Business logic
+│   │   ├── pdfParser.ts
+│   │   └── aiAnalyzer.ts
+│   ├── store/                # Zustand state management
+│   │   └── resumeStore.ts
+│   ├── types/                # TypeScript interfaces
+│   │   └── resume.ts
+│   └── App.tsx
+├── public/                   # Static assets
+├── package.json              # Dependencies & scripts
+├── tsconfig.json             # TypeScript configuration
+├── vite.config.ts            # Vite build configuration
+└── README.md                 # This file
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js** v18+ ([Download](https://nodejs.org/))
+- **npm** v9+ or **yarn/pnpm**
+
+### Installation
 
 ```bash
 # Clone the repository
@@ -28,126 +96,153 @@ cd AI-Resume-Analyzer
 
 # Install dependencies
 npm install
-```
 
-## Development Setup
-
-Start the development server with hot module replacement:
-
-```bash
+# Start development server
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`.
+The app will open at **http://localhost:5173**
 
-## Available Scripts
+---
 
-### `npm run dev`
-Starts the development server with HMR enabled. Perfect for local development.
+## 📖 Usage
 
-### `npm run build`
-Creates an optimized production build of your application.
+1. **Upload Resume** — Click the upload area and select a PDF file from your computer.
+2. **Wait for Analysis** — AI processes the resume and extracts key data (2–3 seconds).
+3. **Review Insights** — View extracted skills, experience, education, and ATS score.
+4. **Export Report** — Download analysis as JSON for integration or PDF for sharing.
+5. **Compare Resumes** — Upload multiple resumes to compare side-by-side.
 
+---
+
+## 🛠️ Available Scripts
+
+| Command | Purpose |
+|:---|:---|
+| `npm run dev` | Start Vite dev server with HMR at `http://localhost:5173` |
+| `npm run build` | Create optimized production build |
+| `npm run start` | Run production build locally |
+| `npm run typecheck` | Run TypeScript type checking without emitting code |
+| `npm run lint` | Run ESLint to check code quality |
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+graph LR
+    A["📁 Resume PDF"] -->|Upload| B["React Upload Component"]
+    B -->|Extract Text| C["pdfjs-dist Parser"]
+    C -->|NLP Analysis| D["AI Analysis Engine"]
+    D -->|Structured Data| E["Zustand State Store"]
+    E -->|Display| F["Dashboard UI"]
+    F -->|Export| G["📊 JSON/PDF Report"]
+```
+
+**Data Flow:**
+1. User uploads PDF → Frontend captures file
+2. `pdfjs-dist` extracts text from PDF in browser (client-side, no server needed)
+3. AI analysis engine parses skills, experience, education
+4. Results stored in Zustand state (persists on page during session)
+5. Dashboard renders visualizations and recommendations
+6. User exports analysis report
+
+---
+
+## 🔧 Configuration
+
+No environment variables required for local development. For production deployment with backend AI integration, create a `.env` file:
+
+```env
+VITE_API_URL=https://your-backend-api.com
+VITE_AI_MODEL=gpt-4  # or claude-3, gemini, etc.
+```
+
+---
+
+## 📊 Performance Optimizations
+
+- ✅ **Code Splitting** — Route-based lazy loading reduces initial bundle size
+- ✅ **Vite HMR** — Instant hot reload during development
+- ✅ **PDF Streaming** — Large files processed in chunks to avoid memory spikes
+- ✅ **Memoized Components** — React 19 automatic batching optimizations
+- ✅ **CSS Purging** — Tailwind removes unused styles in production
+
+---
+
+## 🐛 Troubleshooting
+
+### Port 5173 already in use?
 ```bash
-npm run build
-```
-
-### `npm start`
-Runs the production build (use after `npm run build`):
-
-```bash
-npm start
-```
-
-### `npm run typecheck`
-Runs TypeScript type checking to ensure code quality:
-
-```bash
-npm run typecheck
-```
-
-## Project Structure
-
-```
-├── app/                    # Application source code
-│   ├── components/        # React components
-│   ├── routes/           # Route definitions
-│   └── ...
-├── build/                 # Generated build output (after npm run build)
-│   ├── client/           # Frontend assets
-│   └── server/           # Server-side code
-├── package.json          # Project dependencies and scripts
-└── README.md            # This file
-```
-
-## Key Dependencies
-
-- **React Router 7** - Modern routing and data loading
-- **React 19** - Latest React framework
-- **TailwindCSS** - Utility-first CSS framework
-- **pdfjs-dist** - PDF file handling and parsing
-- **Zustand** - Lightweight state management
-- **TypeScript** - Type-safe JavaScript
-
-## Building for Production
-
-Create and run a production build:
-
-```bash
-# Build the application
-npm run build
-
-# Start the production server
-npm start
-```
-
-The build output will be in the `build/` directory.
-
-## Docker Deployment
-
-Build and run the application in Docker:
-
-```bash
-# Build Docker image
-docker build -t ai-resume-analyzer .
-
-# Run the container
-docker run -p 3000:3000 ai-resume-analyzer
-```
-
-## Troubleshooting
-
-### Port already in use
-If port 5173 is already in use, you can specify a different port:
-
-```bash
-# Using Vite CLI
 npm run dev -- --port 3000
 ```
 
-### Module not found errors
-Clear node_modules and reinstall:
+### PDF upload fails?
+- Ensure PDF file is less than 10MB
+- Try a different PDF file to isolate the issue
+- Check browser console for error messages
 
+### Module not found errors?
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### TypeScript errors
-Run type checking to identify issues:
-
+### TypeScript compilation errors?
 ```bash
 npm run typecheck
+# Review errors and fix type annotations
 ```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is open source and available under the MIT License.
 
 ---
 
-Built with ❤️ using React Router and modern web technologies.
+## 🚀 Deployment
+
+Deploy to **Vercel** (recommended for React apps):
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy
+vercel
+# Follow prompts to link repo and deploy
+```
+
+Or deploy to **GitHub Pages**:
+
+```bash
+npm run build
+# Push build/ folder to gh-pages branch
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📝 License
+
+This project is open source and available under the **MIT License** — see [LICENSE](./LICENSE) for details.
+
+---
+
+## 🙋 Support
+
+Have questions or found a bug? Please open an [Issue](https://github.com/harsh080705/AI-Resume-Analyzer/issues) on GitHub.
+
+---
+
+<p align="center">
+  Built with ❤️ using React 19, TypeScript, and modern web technologies.<br>
+  <strong>Status:</strong> Active Development ✅
+</p>
