@@ -230,6 +230,17 @@ Contributions welcome! Please:
 
 ---
 
+## 🎯 ATS & Technical Portfolio Summary
+
+For recruiters and ATS screeners evaluating this project:
+
+- **Key Architectural Highlights**: Client-side PDF stream parsing (`pdfjs-dist`), state management via Zustand, containerized execution with Docker, and sub-second UI updates via React 19 concurrent features.
+- **ATS Compatibility Features**: Native evaluation of keyword density, section headers, formatting structure, and quantified achievements.
+- **Resume-Ready Impact Statement**:
+  > *Architected an AI-powered resume parsing & ATS scoring web application using React 19, TypeScript, and Docker, implementing client-side PDF extraction to evaluate candidate ATS compatibility with zero server data retention.*
+
+---
+
 ## 📝 License
 
 This project is open source and available under the **MIT License** — see [LICENSE](./LICENSE) for details.
